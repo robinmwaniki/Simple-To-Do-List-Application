@@ -12,6 +12,20 @@ A Spring Boot application for organizing personal tasks. The project uses Spring
 - Persistence through Spring Data JPA and MySQL.
 - H2 console dependency for development and database inspection.
 
+## Architecture
+
+```mermaid
+flowchart TD
+    USER[User / API client] --> WEB[Spring Web controllers]
+    WEB --> VALIDATE[DTO validation]
+    VALIDATE --> SERVICE[Task and category services]
+    SERVICE --> REPO[Spring Data JPA repositories]
+    REPO --> DB[(MySQL database)]
+    SERVICE --> SECURITY[Password hashing utilities]
+```
+
+The application follows a controller-service-repository structure. Controllers handle HTTP requests, DTO validation checks incoming data, services coordinate task and category workflows, and repositories persist entities through Spring Data JPA.
+
 ## Technology stack
 
 - Java 17
